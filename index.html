@@ -167,6 +167,11 @@ main{padding-top:10px!important}
 .town-art svg{width:min(112px,82%);height:78px;overflow:visible}
 .town-tile{background:linear-gradient(145deg,rgba(8,18,11,.94),rgba(17,29,17,.88))!important}
 .town-tile b{letter-spacing:.1px}
+
+/* Consistent illustrated navigation glyphs */
+nav button i{display:flex!important;align-items:center;justify-content:center;height:30px;margin-bottom:3px}
+nav button i svg{width:27px;height:27px;filter:drop-shadow(0 2px 3px #0009)}
+nav button.on i svg{filter:drop-shadow(0 0 5px #d5ad5d88)}
 </style></head><body><div id="app"></div>
 <script>
 // ===== ДАННЫЕ (позже можно заменить загрузкой с сервера) =====
@@ -308,7 +313,13 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',x*14+'deg');c.style.setProperty('--rx',-y*14+'deg')});
 document.addEventListener('pointerleave',()=>{},true);
 function draw(){const sc=$.querySelector('main')?.scrollTop||0;const V={home,collection:coll,packs,quests,profile:prof};
-const N=[['home','🏠','Главная'],['collection','🃏','Коллекция'],['packs','🎁','Наборы'],['quests','🎓','Испытания'],['profile','👤','Профиль']];
+const N=[
+['home','<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14 16 4l13 10M7 13v14h18V13M12 27V17h8v10" fill="none" stroke="#d7b16a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 12h10" stroke="#f0d99c" stroke-width="1.5"/></svg>','Главная'],
+['collection','<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="17" height="22" rx="2.5" transform="rotate(-9 5 6)" fill="#1b2a1c" stroke="#c99d54" stroke-width="1.8"/><rect x="11" y="4" width="16" height="23" rx="2.5" fill="#26331e" stroke="#f0d08a" stroke-width="1.8"/><path d="M19 9c-5 3-5 7 0 10 5-3 5-7 0-10Zm0 10v4" fill="none" stroke="#a9c46b" stroke-width="1.7"/></svg>','Коллекция'],
+['packs','<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 10h18l-2 18H9L7 10Z" fill="#6b2b1d" stroke="#d6a858" stroke-width="1.8"/><path d="M11 10c0-7 10-7 10 0M16 13v12M11 18h10" fill="none" stroke="#f0d28b" stroke-width="1.8" stroke-linecap="round"/><path d="m16 14 2 3-2 3-2-3 2-3Z" fill="#e0b65f"/></svg>','Наборы'],
+['quests','<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h16v22H8z" fill="#d9bd82" stroke="#87572e" stroke-width="1.8"/><path d="M11 10h10M11 14h10M11 18h7" stroke="#79502e" stroke-width="1.6" stroke-linecap="round"/><path d="m20 21 2 2 4-5" fill="none" stroke="#78934c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>','Испытания'],
+['profile','<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="10" r="5" fill="#b9c68a" stroke="#d8b36a" stroke-width="1.5"/><path d="M6 28c.5-7 4-10 10-10s9.5 3 10 10" fill="#30432b" stroke="#d8b36a" stroke-width="1.8"/><path d="M12 20 16 25l4-5" fill="none" stroke="#ead29a" stroke-width="1.5"/></svg>','Профиль']
+];
 $.innerHTML=`<header class="town-top"><div class="town-player"><div class="town-avatar">茶</div><div class="town-player-copy"><b>Чайный мастер</b><span>Ур. ${lvl()}</span><div class="town-xp"><i style="width:${S.xp%50*2}%"></i></div></div></div><div class="town-wallet"><span>🍃 ${S.coins}</span><span>🎁 ${S.free}</span></div></header><main>${V[tab]()}</main><nav>${N.map(n=>`<button class="${tab===n[0]?'on':''}" data-act="tab" data-id="${n[0]}"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>${ui.d?detail(TEAS.find(t=>t.id===ui.d)):''}`;
 $.querySelector('main').scrollTop=sc;tick()}
 setInterval(tick,1000);draw();
