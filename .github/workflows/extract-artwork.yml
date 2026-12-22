@@ -1,0 +1,75 @@
+name: Extract TEA SPIRITS artwork
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "TEA_SPIRITS_generated_assets.zip"
+      - ".github/workflows/extract-artwork.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  extract-artwork:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Extract artwork and connect Longjing
+        shell: bash
+        run: |
+          set -euo pipefail
+          archive="TEA_SPIRITS_generated_assets.zip"
+          if [ ! -f "$archive" ]; then
+            echo "No artwork archive found; nothing to do."
+            exit 0
+          fi
+
+          mkdir -p /tmp/tea-spirits-upload
+          unzip -q "$archive" -d /tmp/tea-spirits-upload
+
+          required=(
+            "assets/cards/shu_puer_card.webp"
+            "assets/spirits/portrait_03_jade_dragon.webp"
+            "assets/spirits/portrait_01_white_blossom.webp"
+            "assets/spirits/portrait_02_ember_robes.webp"
+            "assets/spirits/portrait_longjing.webp"
+            "assets/spirits/portrait_08_mountain_mist.webp"
+          )
+          for file in "${required[@]}"; do
+            test -s "/tmp/tea-spirits-upload/$file"
+          done
+
+          mkdir -p assets/cards assets/spirits
+          cp /tmp/tea-spirits-upload/assets/cards/shu_puer_card.webp assets/cards/
+          cp /tmp/tea-spirits-upload/assets/spirits/portrait_03_jade_dragon.webp assets/spirits/
+          cp /tmp/tea-spirits-upload/assets/spirits/portrait_01_white_blossom.webp assets/spirits/
+          cp /tmp/tea-spirits-upload/assets/spirits/portrait_02_ember_robes.webp assets/spirits/
+          cp /tmp/tea-spirits-upload/assets/spirits/portrait_longjing.webp assets/spirits/
+          cp /tmp/tea-spirits-upload/assets/spirits/portrait_08_mountain_mist.webp assets/spirits/
+
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          old = "lj:'portrait_05_orchid_tea.webp'"
+          count = s.count(old)
+          if count != 2:
+              raise SystemExit(f"Expected exactly 2 Longjing portrait mappings, found {count}; refusing unsafe edit.")
+          p.write_text(s.replace(old, "lj:'portrait_longjing.webp'"), encoding="utf-8")
+          PY
+
+          rm -f "$archive"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets index.html "$archive"
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "Add tea spirit artwork and connect Longjing portrait"
+          git push origin HEAD:main
