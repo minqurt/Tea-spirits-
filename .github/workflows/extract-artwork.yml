@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           archive="TEA_SPIRITS_generated_assets.zip"
-          if [ ! -f "$archive" ]; then
+          if [ ! -f "$archive" ] && [ ! -f "TEA_SPIRITS_full_cards.zip" ]; then
             echo "No artwork archive found; nothing to do."
             exit 0
           fi
