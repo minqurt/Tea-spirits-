@@ -98,8 +98,7 @@ nav button.on{color:#ead08e;text-shadow:0 0 12px #e6c77a44}
 .collector-head strong{display:block;font:52px/1 'Ma Shan Zheng','Noto Serif SC',serif;font-size:clamp(27px,8vw,42px);letter-spacing:1px;color:#f4d6a0;text-shadow:0 2px 0 #754c25,0 0 12px #e8c37a55}
 .collector-head span{display:block;color:#d9aa58;font:clamp(17px,5vw,25px)/1.15 'Noto Serif SC',serif;margin-top:3px;letter-spacing:4px}
 .collector-portrait{position:relative;flex:1 1 43%;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#526052,#1b281d 70%,#10170f)}
-.collector-portrait .portrait-blur{position:absolute;inset:-10px;width:calc(100% + 20px);height:calc(100% + 20px);object-fit:cover;filter:blur(13px) brightness(.48) saturate(.9);opacity:.8}
-.collector-portrait .portrait-main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block}
+.collector-portrait .portrait-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block}
 .collector-portrait:after{content:'';position:absolute;inset:0;border:2px solid #d6aa54;pointer-events:none;box-shadow:inset 0 0 24px #0004}
 .collector-origin{position:relative;z-index:1;flex:0 0 7%;min-height:39px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px;padding:4px 8px;background:linear-gradient(90deg,#f7e4b7,#d8b779 48%,#f3dba7);color:#21180e;font-size:clamp(10px,2.8vw,14px);font-weight:900;text-align:center;border-top:2px solid #fff0bf;border-bottom:2px solid #8e632e}
 .collector-origin span+span{border-left:2px solid #87602e;padding-left:4px}
@@ -174,7 +173,7 @@ sheng:'portrait_03_jade_dragon.webp',
 bmd:'portrait_01_white_blossom.webp',
 rg:'portrait_02_ember_robes.webp',
 lj:'portrait_longjing.webp',
-mu:'portrait_06_golden_harvest.webp',
+mu:'portrait_04_red_autumn.webp',
 tgy:'portrait_05_orchid_tea.webp',
 dh:'portrait_06_golden_harvest.webp',
 lps:'portrait_07_pine_smoke.webp',
@@ -221,13 +220,13 @@ function prof(){return`<h2>Профиль</h2><div class="box"><div class="row">
 ${friends()}${shop()}<p class="s">Прогресс хранится в этом браузере. Позже его можно перенести на сервер с аккаунтами.</p><button class="btn alt" data-act="reset">Сбросить прогресс</button>`}
 function collectorCard(t,full=false){
 if(t.id==='dhp'||t.id==='shu'){const file=t.id==='dhp'?'da_hong_pao_card.webp':'shu_puer_card.webp';return `<div class="collector-exact-wrap ${full?'collector-full':''}"><img class="collector-exact-image" src="assets/cards/${file}" alt="Коллекционная карточка ${t.ru}" loading="lazy"></div>`;}
-const R=RAR[t.r],portrait=({dhp:'portrait_04_red_autumn.webp',shu:'portrait_07_pine_smoke.webp',sheng:'portrait_03_jade_dragon.webp',bmd:'portrait_01_white_blossom.webp',rg:'portrait_02_ember_robes.webp',lj:'portrait_longjing.webp',mu:'portrait_06_golden_harvest.webp',tgy:'portrait_05_orchid_tea.webp',dh:'portrait_06_golden_harvest.webp',lps:'portrait_07_pine_smoke.webp',mf:'portrait_08_mountain_mist.webp',jsh:'portrait_09_sunrise_gold.webp'})[t.id]||'portrait_08_mountain_mist.webp';
+const R=RAR[t.r],portrait=({dhp:'portrait_04_red_autumn.webp',shu:'portrait_07_pine_smoke.webp',sheng:'portrait_03_jade_dragon.webp',bmd:'portrait_01_white_blossom.webp',rg:'portrait_02_ember_robes.webp',lj:'portrait_longjing.webp',mu:'portrait_04_red_autumn.webp',tgy:'portrait_05_orchid_tea.webp',dh:'portrait_06_golden_harvest.webp',lps:'portrait_07_pine_smoke.webp',mf:'portrait_08_mountain_mist.webp',jsh:'portrait_09_sunrise_gold.webp'})[t.id]||'portrait_08_mountain_mist.webp';
 const brew=({dhp:{temp:'95°C',time:'15–20 сек',pours:'7–9'},shu:{temp:'95–100°C',time:'10–15 сек',pours:'10+'}})[t.id]||{temp:t.temp+'°C',time:t.time,pours:'6–8'};
 const desc=({dhp:'Легендарный утёсный улун из гор Уишань. Обладает насыщенным, многогранным вкусом с минеральными нотами, жареным орехом и лёгкой карамелью. Отличается глубиной и долгим, тёплым послевкусием.',shu:'Выдержанный чай из Юньнани, прошедший процесс искусственной ферментации. Обладает глубоким, мягким вкусом с нотами древесины, земли, сухофруктов и шоколада. С годами становится ещё более гладким и насыщенным.'})[t.id]||t.desc;
 return `<div class="collector-card ${full?'collector-full':''}">
 <div class="collector-inner">
 <div class="collector-head"><strong>${t.ru}</strong><span>${t.zh}</span></div>
-<div class="collector-portrait"><img class="portrait-blur" src="assets/spirits/${portrait}" alt="" aria-hidden="true"><img class="portrait-main" src="assets/spirits/${portrait}" alt="Дух ${t.ru}" loading="lazy"></div>
+<div class="collector-portrait"><img class="portrait-main" src="assets/spirits/${portrait}" alt="Дух ${t.ru}" loading="lazy"></div>
 <div class="collector-origin"><span>🍃 ${t.type}</span><span>📍 ${t.region}</span></div>
 <div class="collector-stats"><div><b>🌡 ${brew.temp}</b><span>Температура</span></div><div><b>♨ ${brew.time}</b><span>Первый пролив</span></div><div><b>♧ ${brew.pours}</b><span>Проливов</span></div></div>
 <div class="collector-about"><b>О чае</b><p>${desc}</p></div>
