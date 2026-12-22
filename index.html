@@ -87,43 +87,8 @@ nav button.on{color:#ead08e;text-shadow:0 0 12px #e6c77a44}
 @media(max-height:700px){.camp-banner{height:88px}.camp-title{font-size:16px}.camp-sub{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.card::before,.card::after,.pack{animation:none!important}}
 
-/* ===== ORNATE COLLECTOR CARD ===== */
-.collector-card{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:22px;padding:8px;background:linear-gradient(135deg,#fff1a8 0%,#a86a25 12%,#f6df83 23%,#6b4a28 38%,#ffe8a0 52%,#9b6327 67%,#fff0a5 82%,#7d5129 100%);box-shadow:0 12px 32px #0009,0 0 22px #e9c66b55;color:#24180d}
-.collector-card:before{content:'';position:absolute;inset:3px;border:2px solid #fff0a0;border-radius:18px;pointer-events:none;z-index:4;box-shadow:inset 0 0 14px #f7d56d}
-.collector-inner{height:100%;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#171710;border:2px solid #e8c66c;position:relative}
-.collector-head{flex:0 0 14%;min-height:54px;padding:7px 12px 5px;text-align:center;background:radial-gradient(ellipse at 50% 0,#44351d,#090b08 72%);color:#f5d69b;border-bottom:2px solid #c99b45;font-family:'Noto Serif SC',serif}
-.collector-head strong{display:block;font-size:clamp(17px,5vw,25px);line-height:1.1}
-.collector-head span{display:block;color:#d9ae5d;font-size:clamp(13px,3.8vw,19px);margin-top:3px}
-.collector-portrait{position:relative;flex:1 1 43%;min-height:0;margin:0;background:#263022;overflow:hidden}
-.collector-portrait:after{content:'';position:absolute;inset:0;border:1px solid #d6aa54;pointer-events:none}
-.collector-portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.collector-origin{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:7px 8px;background:linear-gradient(90deg,#f3dba4,#d8b779);font-size:clamp(9px,2.7vw,12px);font-weight:800;text-align:center;border-top:2px solid #f8e5ad}
-.collector-stats{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:#12130e;color:#f2d18a;border-top:2px solid #a87b38;border-bottom:2px solid #a87b38;padding:7px 3px;text-align:center}
-.collector-stats b{display:block;font-size:clamp(13px,3.8vw,18px);white-space:nowrap}
-.collector-stats span{display:block;font-size:clamp(8px,2.3vw,10px);color:#e6d3ad;margin-top:2px}
-.collector-about{flex:0 0 22%;min-height:70px;padding:7px 10px;background:linear-gradient(135deg,#f2dcae,#c9a36a);color:#24190e;overflow:hidden}
-.collector-about b{display:block;font:italic 700 clamp(11px,3vw,14px) 'Noto Serif SC',serif;margin-bottom:3px}
-.collector-about p{font-size:clamp(8px,2.35vw,10px);line-height:1.28;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.collector-rarity{position:absolute;right:13px;top:calc(14% + 10px);z-index:3;background:#17130d;color:#f3d17f;border:1px solid #d7ad59;border-radius:99px;padding:3px 7px;font-size:9px;font-weight:900}
-.collector-full{width:100%;max-width:390px;margin:32px auto 16px}
-.collector-full .collector-head strong{font-size:clamp(22px,6vw,30px)}
-.collector-full .collector-head span{font-size:clamp(15px,4vw,20px)}
-.collector-full .collector-about p{-webkit-line-clamp:5}
-.card.ornate-shell{aspect-ratio:auto;padding:0;background:none;box-shadow:none;overflow:visible;transform:none;border-radius:0}
-.card.ornate-shell:after{display:none}
-.card.ornate-shell .collector-card{width:100%;aspect-ratio:3/4}
-.card.ornate-shell .collector-head{min-height:36px;padding:5px 5px 3px}
-.card.ornate-shell .collector-head strong{font-size:clamp(10px,3vw,15px)}
-.card.ornate-shell .collector-head span{font-size:clamp(8px,2.4vw,11px);margin-top:1px}
-.card.ornate-shell .collector-origin{font-size:clamp(6px,1.8vw,8px);padding:4px 2px}
-.card.ornate-shell .collector-stats{padding:4px 1px}
-.card.ornate-shell .collector-stats b{font-size:clamp(8px,2.3vw,11px)}
-.card.ornate-shell .collector-stats span{font-size:clamp(6px,1.6vw,7px)}
-.card.ornate-shell .collector-about{min-height:44px;padding:4px 5px}
-.card.ornate-shell .collector-about b{font-size:8px;margin-bottom:1px}
-.card.ornate-shell .collector-about p{font-size:6px;line-height:1.15;-webkit-line-clamp:3}
-.card.ornate-shell .collector-rarity{right:5px;top:calc(14% + 5px);font-size:7px;padding:2px 4px}
-.card.ornate-shell .cnt{z-index:6}
+/* collector card style */
+.collector-card{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:22px;padding:7px;background:linear-gradient(135deg,#fff1a8,#a86a25 14%,#f6df83 25%,#6b4a28 40%,#ffe8a0 55%,#9b6327 72%,#fff0a5 88%,#7d5129);box-shadow:0 12px 32px #0009,0 0 22px #e9c66b55;color:#24180d}.collector-card:before{content:'';position:absolute;inset:3px;border:2px solid #fff0a0;border-radius:18px;pointer-events:none;z-index:4;box-shadow:inset 0 0 14px #f7d56d}.collector-inner{height:100%;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#171710;border:2px solid #e8c66c;position:relative}.collector-head{flex:0 0 13%;min-height:44px;padding:6px 9px 4px;text-align:center;background:radial-gradient(ellipse at 50% 0,#44351d,#090b08 72%);color:#f5d69b;border-bottom:2px solid #c99b45;font-family:'Noto Serif SC',serif}.collector-head strong{display:block;font-size:clamp(17px,5vw,25px);line-height:1.1}.collector-head span{display:block;color:#d9ae5d;font-size:clamp(13px,3.8vw,19px);margin-top:3px}.collector-portrait{position:relative;flex:1 1 43%;min-height:0;background:#263022;overflow:hidden}.collector-portrait:after{content:'';position:absolute;inset:0;border:1px solid #d6aa54;pointer-events:none}.collector-portrait img{width:100%;height:100%;object-fit:cover;display:block}.collector-origin{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:7px 8px;background:linear-gradient(90deg,#f3dba4,#d8b779);font-size:clamp(9px,2.7vw,12px);font-weight:800;text-align:center;border-top:2px solid #f8e5ad}.collector-stats{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,1fr);background:#12130e;color:#f2d18a;border-block:2px solid #a87b38;padding:7px 3px;text-align:center}.collector-stats b{display:block;font-size:clamp(13px,3.8vw,18px);white-space:nowrap}.collector-stats span{display:block;font-size:clamp(8px,2.3vw,10px);color:#e6d3ad;margin-top:2px}.collector-about{flex:0 0 22%;min-height:65px;padding:7px 10px;background:linear-gradient(135deg,#f2dcae,#c9a36a);color:#24190e;overflow:hidden}.collector-about b{display:block;font:italic 700 clamp(11px,3vw,14px) 'Noto Serif SC',serif;margin-bottom:3px}.collector-about p{font-size:clamp(8px,2.35vw,10px);line-height:1.28;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}.collector-rarity{position:absolute;right:13px;top:calc(13% + 10px);z-index:3;background:#17130d;color:#f3d17f;border:1px solid #d7ad59;border-radius:99px;padding:3px 7px;font-size:9px;font-weight:900}.collector-full{width:100%;max-width:390px;margin:32px auto 16px}.card.ornate-shell{aspect-ratio:auto;padding:0;background:none;box-shadow:none;overflow:visible;transform:none;border-radius:0}.card.ornate-shell:after{display:none}.card.ornate-shell .collector-card{width:100%;aspect-ratio:3/4}.card.ornate-shell .collector-head{min-height:30px;padding:4px}.card.ornate-shell .collector-head strong{font-size:clamp(10px,3vw,15px)}.card.ornate-shell .collector-head span{font-size:clamp(8px,2.4vw,11px);margin-top:1px}.card.ornate-shell .collector-origin{font-size:clamp(6px,1.8vw,8px);padding:4px 2px}.card.ornate-shell .collector-stats{padding:4px 1px}.card.ornate-shell .collector-stats b{font-size:clamp(8px,2.3vw,11px)}.card.ornate-shell .collector-stats span{font-size:clamp(6px,1.6vw,7px)}.card.ornate-shell .collector-about{min-height:40px;padding:4px 5px}.card.ornate-shell .collector-about b{font-size:8px;margin-bottom:1px}.card.ornate-shell .collector-about p{font-size:6px;line-height:1.15;-webkit-line-clamp:3}.card.ornate-shell .collector-rarity{right:5px;top:calc(13% + 5px);font-size:7px;padding:2px 4px}.card.ornate-shell .cnt{z-index:6}
 </style></head><body><div id="app"></div>
 <script>
 // ===== ДАННЫЕ (позже можно заменить загрузкой с сервера) =====
@@ -171,11 +136,8 @@ jsh:'portrait_09_sunrise_gold.webp'
 };
 if(portraits[t.id])return '<img src="assets/spirits/'+portraits[t.id]+'" alt="Дух '+t.ru+'" loading="lazy">';
 const[a,b]=t.c,hp=['M100 38C142 48 152 88 100 80C58 88 58 48 100 38Z','M100 34L132 78H68Z','M70 66C80 36 120 36 130 66C112 56 88 56 70 66Z'][t.hat];
-return`<svg viewBox="0 0 200 200"><defs><radialGradient id="g${t.id}" cx="50%" cy="45%"><stop offset="0" stop-color="${bfunction card(t,o={}){const n=S.cards[t.id]||0;
-return `<div class="card ornate-shell ${o.lock&&!n?'lock':''}" data-act="open" data-id="${t.id}">${collectorCard(t,false)}${n>1?`<div class="cnt">×${n}</div>`:''}</div>`}
-oke-width="3" fill="none" opacity=".7" stroke-linecap="round"/><circle cx="100" cy="106" r="38" fill="#fff6e3" stroke="#2a1540" stroke-width="3"/>${t.h}<ellipse cx="86" cy="104" rx="5" ry="7" fill="#2a1540"/><ellipse cx="114" cy="104" rx="5" ry="7" fill="#2a1540"/><circle cx="88" cy="101" r="2" fill="#fff"/><circle cx="116" cy="101" r="2" fill="#fff"/><circle cx="78" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><circle cx="122" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><path d="M92 120q8 8 16 0" stroke="#2a1540" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM168 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></svg>`}
-function card(t,o={}){const R=RAR[t.r],n=S.cards[t.id]||0;
-return`<div class="card ${o.lock&&!n?'lock':''}" style="--rc:${R.c};--ho:${R.h}" data-act="open" data-id="${t.id}"><div class="in"><div class="hd"><span class="nm">${t.ru}</span><span class="zh">${t.zh}</span></div><div class="art">${art(t)}</div><div class="ft"><b>${R.n}</b><span>${t.region.split(',')[0]}</span></div></div>${n>1?`<div class="cnt">×${n}</div>`:''}</div>`}
+return`<svg viewBox="0 0 200 200"><defs><radialGradient id="g${t.id}" cx="50%" cy="45%"><stop offset="0" stop-color="${b}" stop-opacity=".9"/><stop offset="1" stop-color="${a}" stop-opacity=".55"/></radialGradient></defs><rect width="200" height="200" fill="#1a0f30"/><circle cx="100" cy="100" r="96" fill="url(#g${t.id})"/><text x="100" y="150" text-anchor="middle" font-size="150" font-family="Noto Serif SC,serif" font-weight="900" fill="#fff" opacity=".2">${t.ch}</text>${t.b}<path d="M52 60q-14 16 0 30t0 30M148 60q14 16 0 30t0 30" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/><circle cx="100" cy="106" r="38" fill="#fff6e3" stroke="#2a1540" stroke-width="3"/>${t.h}<ellipse cx="86" cy="104" rx="5" ry="7" fill="#2a1540"/><ellipse cx="114" cy="104" rx="5" ry="7" fill="#2a1540"/><circle cx="88" cy="101" r="2" fill="#fff"/><circle cx="116" cy="101" r="2" fill="#fff"/><circle cx="78" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><circle cx="122" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><path d="M92 120q8 8 16 0" stroke="#2a1540" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM168 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></svg>`}
+function card(t,o={}){const n=S.cards[t.id]||0;return `<div class="card ornate-shell ${o.lock&&!n?'lock':''}" data-act="open" data-id="${t.id}">${collectorCard(t,false)}${n>1?`<div class="cnt">×${n}</div>`:''}</div>`}
 // ===== ЭКРАНЫ =====
 function home(){const o=owned().length,today=new Date().toDateString();
 return`<h1>TEA SPIRITS</h1><p class="s" style="text-align:center;margin-bottom:12px">茶 · духи китайского чая</p>
@@ -210,24 +172,8 @@ return`<h2>Чайная академия</h2><p class="s" style="margin-bottom:1
 function prof(){return`<h2>Профиль</h2><div class="box"><div class="row"><b style="font-size:18px">Чайный ученик</b><span class="pill">Ур. ${lvl()}</span></div><div class="bar"><i style="width:${S.xp%50*2}%"></i></div><p class="s" style="margin-top:6px">${S.xp%50}/50 до следующего уровня</p></div>
 <div class="box"><div class="row"><span>Листья 🍃</span><b>${S.coins}</b></div><div class="row"><span>Карт в коллекции</span><b>${Object.values(S.cards).reduce((a,b)=>a+b,0)}</b></div><div class="row"><span>Открыто наборов</span><b>${S.opened}</b></div><div class="row"><span>Верных ответов</span><b>${S.correct}/${S.answered}</b></div></div>
 ${friends()}${shop()}<p class="s">Прогресс хранится в этом браузере. Позже его можно перенести на сервер с аккаунтами.</p><button class="btn alt" data-act="reset">Сбросить прогресс</button>`}
-function collectorCard(t,full=false){
-const R=RAR[t.r],portrait=({dhp:'portrait_04_red_autumn.webp',shu:'portrait_07_pine_smoke.webp',sheng:'portrait_03_jade_dragon.webp',bmd:'portrait_01_white_blossom.webp',rg:'portrait_02_ember_robes.webp',lj:'portrait_05_orchid_tea.webp',mu:'portrait_06_golden_harvest.webp',tgy:'portrait_05_orchid_tea.webp',dh:'portrait_06_golden_harvest.webp',lps:'portrait_07_pine_smoke.webp',mf:'portrait_08_mountain_mist.webp',jsh:'portrait_09_sunrise_gold.webp'})[t.id]||'portrait_08_mountain_mist.webp';
-return `<div class="collector-card ${full?'collector-full':''}">
-<div class="collector-inner">
-<div class="collector-head"><strong>${t.ru}</strong><span>${t.zh}</span></div>
-<div class="collector-portrait"><img src="assets/spirits/${portrait}" alt="Дух ${t.ru}" loading="lazy"></div>
-<div class="collector-origin"><span>🍃 ${t.type}</span><span>📍 ${t.region}</span></div>
-<div class="collector-stats"><div><b>${t.temp}°C</b><span>Температура</span></div><div><b>${t.time}</b><span>Первый пролив</span></div><div><b>${t.notes.length}</b><span>Вкусовых нот</span></div></div>
-<div class="collector-about"><b>О чае · ${RAR[t.r].n}</b><p>${t.desc}</p></div>
-</div><span class="collector-rarity">${R.n}</span></div>`;
-}
-function detail(t){const R=RAR[t.r];return`<div class="modal"><button class="x" data-act="close">✕</button>${collectorCard(t,true)}
-<h2 style="text-align:center">${t.sp}</h2><div class="box"><span class="tag" style="color:${R.c}">${R.n}</span><span class="tag">${t.type}</span><span class="tag">📍 ${t.region}</span>
-<h2 style="font-size:15px;margin-top:10px">О настоящем чае</h2><p class="s">${t.desc}</p>
-<h2 style="font-size:15px;margin-top:10px">Вкус</h2>${t.notes.map(n=>`<span class="tag">${n}</span>`).join('')}
-<h2 style="font-size:15px;margin-top:10px">Заваривание (ориентир)</h2><p class="s">Вода около ${t.temp}°C, первый пролив около ${t.time} в гайвани.</p></div>
-<div class="box"><h2 style="font-size:15px">Характеристики духа</h2>${ST.map((s,i)=>`<div class="row"><span>${s}</span><b>${t.st[i]}</b></div><div class="bar"><i style="width:${t.st[i]}%"></i></div>`).join('')}</div>
-<div class="box"><h2 style="font-size:15px">История духа</h2><p class="s">${t.story}</p></div></div>`}
+function collectorCard(t,full=false){const R=RAR[t.r],portrait=({dhp:'portrait_04_red_autumn.webp',shu:'portrait_07_pine_smoke.webp',sheng:'portrait_03_jade_dragon.webp',bmd:'portrait_01_white_blossom.webp',rg:'portrait_02_ember_robes.webp',lj:'portrait_05_orchid_tea.webp',mu:'portrait_06_golden_harvest.webp',tgy:'portrait_05_orchid_tea.webp',dh:'portrait_06_golden_harvest.webp',lps:'portrait_07_pine_smoke.webp',mf:'portrait_08_mountain_mist.webp',jsh:'portrait_09_sunrise_gold.webp'})[t.id]||'portrait_08_mountain_mist.webp';return `<div class="collector-card ${full?'collector-full':''}"><div class="collector-inner"><div class="collector-head"><strong>${t.ru}</strong><span>${t.zh}</span></div><div class="collector-portrait"><img src="assets/spirits/${portrait}" alt="Дух ${t.ru}" loading="lazy"></div><div class="collector-origin"><span>🍃 ${t.type}</span><span>📍 ${t.region}</span></div><div class="collector-stats"><div><b>${t.temp}°C</b><span>Температура</span></div><div><b>${t.time}</b><span>Первый пролив</span></div><div><b>${t.notes.length}</b><span>Вкусовых нот</span></div></div><div class="collector-about"><b>О чае · ${R.n}</b><p>${t.desc}</p></div></div><span class="collector-rarity">${R.n}</span></div>`}
+function detail(t){const R=RAR[t.r];return`<div class="modal"><button class="x" data-act="close">✕</button>${collectorCard(t,true)}<h2 style="text-align:center">${t.sp}</h2><div class="box"><span class="tag" style="color:${R.c}">${R.n}</span><span class="tag">${t.type}</span><span class="tag">📍 ${t.region}</span><h2 style="font-size:15px;margin-top:10px">О настоящем чае</h2><p class="s">${t.desc}</p><h2 style="font-size:15px;margin-top:10px">Вкус</h2>${t.notes.map(n=>`<span class="tag">${n}</span>`).join('')}<h2 style="font-size:15px;margin-top:10px">Заваривание (ориентир)</h2><p class="s">Вода около ${t.temp}°C, первый пролив около ${t.time} в гайвани.</p></div><div class="box"><h2 style="font-size:15px">Характеристики духа</h2>${ST.map((s,i)=>`<div class="row"><span>${s}</span><b>${t.st[i]}</b></div><div class="bar"><i style="width:${t.st[i]}%"></i></div>`).join('')}</div><div class="box"><h2 style="font-size:15px">История духа</h2><p class="s">${t.story}</p></div></div>`}
 // ===== ВИКТОРИНЫ =====
 function mk(k,t){const all=TEAS,uniq=(a,c)=>[...new Set(a)].filter(x=>x!==c);
 const opts=(c,pool)=>shuf([c,...shuf(uniq(pool,c)).slice(0,3)]);
