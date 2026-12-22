@@ -208,7 +208,7 @@ const def=()=>({bp:0,dg:0,frd:0,fr:0,frc:[],hourAt:0,hc:0,don:0,coins:300,xp:0,c
 let S=def();try{S={...def(),...JSON.parse(localStorage.getItem(SAVE)||'{}')}}catch(e){}
 const CLOUD={url:'',publishableKey:''}; // Set after creating the Supabase project. Never put server secrets here.
 let cloudReady=false,cloudLoading=false,cloudInitData='',cloudTimer=null,cloudPlayer=null;
-const cloudRequest=async(action,state)=>{const response=await fetch(CLOUD.url.replace(/\\/$/, '')+'/functions/v1/player-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':CLOUD.publishableKey,'Authorization':'Bearer '+CLOUD.publishableKey},body:JSON.stringify({action,initData:cloudInitData,...(state?{state}:{})})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Ошибка облачного сохранения');return data};
+const cloudRequest=async(action,state)=>{const response=await fetch(CLOUD.url.replace(/\/$/, '')+'/functions/v1/player-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':CLOUD.publishableKey,'Authorization':'Bearer '+CLOUD.publishableKey},body:JSON.stringify({action,initData:cloudInitData,...(state?{state}:{})})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Ошибка облачного сохранения');return data};
 const cloudSave=()=>{if(!cloudReady)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{try{await cloudRequest('save',S);cloudStatus='облако';}catch(e){cloudStatus='ошибка синхронизации';console.error(e)}},700)};
 let cloudStatus='локально';
 const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}cloudSave()};
