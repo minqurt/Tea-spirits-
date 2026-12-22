@@ -78,3 +78,28 @@ The project owner will need to create/configure the Supabase project, provide it
 ## Current status
 
 This branch documents the agreed architecture only. It does not yet create a Supabase project, provision secrets, authenticate users, synchronize saves, or produce an iOS binary. Those steps require project-owner setup and subsequent implementation/testing.
+
+
+## Approved gameplay roadmap
+
+The owner selected these six gameplay systems for the CHAYNIY TOWN roadmap:
+
+1. **Tea garden** — grow tea bushes, harvest leaves, improve plots and unlock varieties.
+2. **Tea ceremony** — interactive brewing with water temperature, steeping time, infusion rounds and a mastery score.
+3. **Spirit evolution** — level spirits, earn experience, unlock evolution stages and abilities.
+5. **Player tea house** — use a ready-made building that is expanded and improved through upgrades. Players do not freely construct the building or place walls. Progression may unlock rooms, service stations, furniture sets and functional upgrades; visual customization is limited to curated decor and upgrade tiers.
+6. **Spirit encyclopedia** — discover lore, origins, tea regions and collection completion rewards.
+11. **Tea master tournaments** — weekly competitive events, leaderboards and exclusive cosmetic/collection rewards.
+
+### Gameplay implementation order
+
+- **Phase A — progression foundation:** tea garden and tea house upgrade tracks; define resource sinks/sources and persistent player state.
+- **Phase B — repeatable play:** tea ceremony and spirit encyclopedia.
+- **Phase C — collection depth:** spirit experience, evolution stages and abilities.
+- **Phase D — social competition:** weekly tournaments after server-authoritative game actions, anti-cheat validation and shared account sync are in place.
+
+### Tea house product decision
+
+The tea house is a **ready-made building with upgrades**. It is not a free-build sandbox. Players improve it through a curated upgrade path (for example: tea counter, brewing equipment, seating capacity, storage, visitor comfort and themed decor). Each upgrade must have a clear cost, benefit, unlock condition and visual feedback. Keep the scope suitable for a mobile Mini App.
+
+All selected gameplay progression must ultimately be stored in the canonical cloud player state and changed through server-validated game actions so Telegram and iOS remain synchronized.
