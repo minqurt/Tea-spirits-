@@ -109,6 +109,21 @@ nav button.on{color:#ead08e;text-shadow:0 0 12px #e6c77a44}
 .collector-full .collector-head strong{font-size:clamp(22px,6vw,30px)}
 .collector-full .collector-head span{font-size:clamp(15px,4vw,20px)}
 .collector-full .collector-about p{-webkit-line-clamp:5}
+.card.ornate-shell{aspect-ratio:auto;padding:0;background:none;box-shadow:none;overflow:visible;transform:none;border-radius:0}
+.card.ornate-shell:after{display:none}
+.card.ornate-shell .collector-card{width:100%;aspect-ratio:3/4}
+.card.ornate-shell .collector-head{min-height:36px;padding:5px 5px 3px}
+.card.ornate-shell .collector-head strong{font-size:clamp(10px,3vw,15px)}
+.card.ornate-shell .collector-head span{font-size:clamp(8px,2.4vw,11px);margin-top:1px}
+.card.ornate-shell .collector-origin{font-size:clamp(6px,1.8vw,8px);padding:4px 2px}
+.card.ornate-shell .collector-stats{padding:4px 1px}
+.card.ornate-shell .collector-stats b{font-size:clamp(8px,2.3vw,11px)}
+.card.ornate-shell .collector-stats span{font-size:clamp(6px,1.6vw,7px)}
+.card.ornate-shell .collector-about{min-height:44px;padding:4px 5px}
+.card.ornate-shell .collector-about b{font-size:8px;margin-bottom:1px}
+.card.ornate-shell .collector-about p{font-size:6px;line-height:1.15;-webkit-line-clamp:3}
+.card.ornate-shell .collector-rarity{right:5px;top:calc(14% + 5px);font-size:7px;padding:2px 4px}
+.card.ornate-shell .cnt{z-index:6}
 </style></head><body><div id="app"></div>
 <script>
 // ===== ДАННЫЕ (позже можно заменить загрузкой с сервера) =====
@@ -156,7 +171,9 @@ jsh:'portrait_09_sunrise_gold.webp'
 };
 if(portraits[t.id])return '<img src="assets/spirits/'+portraits[t.id]+'" alt="Дух '+t.ru+'" loading="lazy">';
 const[a,b]=t.c,hp=['M100 38C142 48 152 88 100 80C58 88 58 48 100 38Z','M100 34L132 78H68Z','M70 66C80 36 120 36 130 66C112 56 88 56 70 66Z'][t.hat];
-return`<svg viewBox="0 0 200 200"><defs><radialGradient id="g${t.id}" cx="50%" cy="45%"><stop offset="0" stop-color="${b}" stop-opacity=".9"/><stop offset="1" stop-color="${a}" stop-opacity=".55"/></radialGradient></defs><rect width="200" height="200" fill="#1a0f30"/><circle cx="100" cy="100" r="96" fill="url(#g${t.id})"/><text x="100" y="150" text-anchor="middle" font-size="150" font-family="Noto Serif SC,serif" font-weight="900" fill="#fff" opacity=".2">${t.ch}</text>${t.b}<path d="M52 60q-14 16 0 30t0 30M148 60q14 16 0 30t0 30" stroke="#fff" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/><circle cx="100" cy="106" r="38" fill="#fff6e3" stroke="#2a1540" stroke-width="3"/>${t.h}<ellipse cx="86" cy="104" rx="5" ry="7" fill="#2a1540"/><ellipse cx="114" cy="104" rx="5" ry="7" fill="#2a1540"/><circle cx="88" cy="101" r="2" fill="#fff"/><circle cx="116" cy="101" r="2" fill="#fff"/><circle cx="78" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><circle cx="122" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><path d="M92 120q8 8 16 0" stroke="#2a1540" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM168 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></svg>`}
+return`<svg viewBox="0 0 200 200"><defs><radialGradient id="g${t.id}" cx="50%" cy="45%"><stop offset="0" stop-color="${bfunction card(t,o={}){const n=S.cards[t.id]||0;
+return `<div class="card ornate-shell ${o.lock&&!n?'lock':''}" data-act="open" data-id="${t.id}">${collectorCard(t,false)}${n>1?`<div class="cnt">×${n}</div>`:''}</div>`}
+oke-width="3" fill="none" opacity=".7" stroke-linecap="round"/><circle cx="100" cy="106" r="38" fill="#fff6e3" stroke="#2a1540" stroke-width="3"/>${t.h}<ellipse cx="86" cy="104" rx="5" ry="7" fill="#2a1540"/><ellipse cx="114" cy="104" rx="5" ry="7" fill="#2a1540"/><circle cx="88" cy="101" r="2" fill="#fff"/><circle cx="116" cy="101" r="2" fill="#fff"/><circle cx="78" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><circle cx="122" cy="118" r="6" fill="#ff8aa8" opacity=".6"/><path d="M92 120q8 8 16 0" stroke="#2a1540" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 30l4 9 9 4-9 4-4 9-4-9-9-4 9-4zM168 150l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#fff"/></svg>`}
 function card(t,o={}){const R=RAR[t.r],n=S.cards[t.id]||0;
 return`<div class="card ${o.lock&&!n?'lock':''}" style="--rc:${R.c};--ho:${R.h}" data-act="open" data-id="${t.id}"><div class="in"><div class="hd"><span class="nm">${t.ru}</span><span class="zh">${t.zh}</span></div><div class="art">${art(t)}</div><div class="ft"><b>${R.n}</b><span>${t.region.split(',')[0]}</span></div></div>${n>1?`<div class="cnt">×${n}</div>`:''}</div>`}
 // ===== ЭКРАНЫ =====
