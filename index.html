@@ -116,7 +116,7 @@ nav button.on{color:#ead08e;text-shadow:0 0 12px #e6c77a44}
 .card.ornate-shell:after{display:none}.card.ornate-shell .collector-card{width:100%;aspect-ratio:3/4}
 .card.ornate-shell .collector-head{min-height:38px;padding:4px 5px 3px}
 .card.ornate-shell .collector-head:before,.card.ornate-shell .collector-head:after{font-size:13px;top:5px}
-.card.ornate-shell .collector-head strong{font-size:clamp(12px,3.7vw,19px)}
+.card.ornate-shell .collector-head strong{font-size:clamp(10px,3.1vw,16px);white-space:nowrap;letter-spacing:0}
 .card.ornate-shell .collector-head span{font-size:clamp(9px,2.8vw,14px);letter-spacing:2px;margin-top:1px}
 .card.ornate-shell .collector-origin{min-height:24px;padding:3px 2px;font-size:clamp(6px,1.8vw,9px)}
 .card.ornate-shell .collector-stats{min-height:40px;padding:3px 1px}
@@ -332,13 +332,13 @@ function prof(){return`<h2>Профиль</h2><div class="box"><div class="row">
 ${friends()}${shop()}<p class="s">Прогресс хранится в этом браузере. Позже его можно перенести на сервер с аккаунтами.</p><button class="btn alt" data-act="reset">Сбросить прогресс</button>`}
 function collectorCard(t,full=false){
 const exactCards={dhp:'da_hong_pao_card.webp',shu:'shu_puer_card.webp',bmd:'bai_mu_dan_card.webp',rg:'rou_gui_card.webp',lj:'longjing_card.webp',gaba:'gaba_card.webp'};if(exactCards[t.id]){const file=exactCards[t.id];return `<div class="collector-exact-wrap ${full?'collector-full':''}"><img class="collector-exact-image" src="assets/cards/${file}" alt="Коллекционная карточка ${t.ru}" loading="lazy"></div>`;}
-const R=RAR[t.r],portrait=({dhp:'portrait_04_red_autumn.webp',shu:'portrait_07_pine_smoke.webp',sheng:'portrait_03_jade_dragon.webp',bmd:'portrait_01_white_blossom.webp',rg:'portrait_02_ember_robes.webp',lj:'portrait_longjing.webp',mu:'portrait_06_golden_harvest.webp',tgy:'portrait_05_orchid_tea.webp',dh:'portrait_06_golden_harvest.webp',lps:'portrait_07_pine_smoke.webp',mf:'portrait_08_mountain_mist.webp',jsh:'portrait_09_sunrise_gold.webp'})[t.id]||'portrait_08_mountain_mist.webp';
+const R=RAR[t.r],portrait=({dhp:'portrait_04_red_autumn.webp',shu:'portrait_07_pine_smoke.webp',sheng:'portrait_03_jade_dragon.webp',bmd:'portrait_01_white_blossom.webp',rg:'portrait_02_ember_robes.webp',lj:'portrait_longjing.webp',mu:'portrait_02_ember_robes.webp',tgy:'portrait_05_orchid_tea.webp',dh:'portrait_06_golden_harvest.webp',lps:'portrait_07_pine_smoke.webp',mf:'portrait_08_mountain_mist.webp',jsh:'portrait_09_sunrise_gold.webp'})[t.id]||'portrait_08_mountain_mist.webp';
 const brew=({dhp:{temp:'95°C',time:'15–20 сек',pours:'7–9'},shu:{temp:'95–100°C',time:'10–15 сек',pours:'10+'}})[t.id]||{temp:t.temp+'°C',time:t.time,pours:'6–8'};
 const desc=({dhp:'Легендарный утёсный улун из гор Уишань. Обладает насыщенным, многогранным вкусом с минеральными нотами, жареным орехом и лёгкой карамелью. Отличается глубиной и долгим, тёплым послевкусием.',shu:'Выдержанный чай из Юньнани, прошедший процесс искусственной ферментации. Обладает глубоким, мягким вкусом с нотами древесины, земли, сухофруктов и шоколада. С годами становится ещё более гладким и насыщенным.'})[t.id]||t.desc;
 return `<div class="collector-card ${full?'collector-full':''}">
 <div class="collector-inner">
 <div class="collector-head"><strong>${t.ru}</strong><span>${t.zh}</span></div>
-<div class="collector-portrait"><img class="portrait-blur" src="https://raw.githubusercontent.com/minqurt/Tea-spirits-/main/assets/spirits/${portrait}" alt="" aria-hidden="true"><img class="portrait-main" src="https://raw.githubusercontent.com/minqurt/Tea-spirits-/main/assets/spirits/${portrait}" alt="Дух ${t.ru}" loading="lazy"></div>
+<div class="collector-portrait"><img class="portrait-blur" src="https://raw.githubusercontent.com/minqurt/Tea-spirits-/main/assets/spirits/${portrait}" alt="" aria-hidden="true"><img class="portrait-main" src="https://raw.githubusercontent.com/minqurt/Tea-spirits-/main/assets/spirits/${portrait}" alt="Дух ${t.ru}" loading="eager" decoding="async"></div>
 <div class="collector-origin"><span>🍃 ${t.type}</span><span>📍 ${t.region}</span></div>
 <div class="collector-stats"><div><b>🌡 ${brew.temp}</b><span>Температура</span></div><div><b>♨ ${brew.time}</b><span>Первый пролив</span></div><div><b>♧ ${brew.pours}</b><span>Проливов</span></div></div>
 <div class="collector-about"><b>О чае</b><p>${desc}</p></div>
