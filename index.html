@@ -206,7 +206,13 @@ const PACK=100,SAVE='tea-spirits-v1';
 // ===== СОСТОЯНИЕ И СОХРАНЕНИЕ =====
 const def=()=>({bp:0,dg:0,frd:0,fr:0,frc:[],hourAt:0,hc:0,don:0,coins:300,xp:0,cards:{},free:2,daily:'',best:{},opened:0,answered:0,correct:0,house:{interior:1,equipment:1,service:1,lastCollect:Date.now()}});
 let S=def();try{S={...def(),...JSON.parse(localStorage.getItem(SAVE)||'{}')}}catch(e){}
-const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}};
+const CLOUD={url:'',publishableKey:''}; // Set after creating the Supabase project. Never put server secrets here.
+let cloudReady=false,cloudLoading=false,cloudInitData='',cloudTimer=null,cloudPlayer=null;
+const cloudRequest=async(action,state)=>{const response=await fetch(CLOUD.url.replace(/\/$/, '')+'/functions/v1/player-sync',{method:'POST',headers:{'Content-Type':'application/json','apikey':CLOUD.publishableKey,'Authorization':'Bearer '+CLOUD.publishableKey},body:JSON.stringify({action,initData:cloudInitData,...(state?{state}:{})})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||'Ошибка облачного сохранения');return data};
+const cloudSave=()=>{if(!cloudReady)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(async()=>{try{await cloudRequest('save',S);cloudStatus='облако';}catch(e){cloudStatus='ошибка синхронизации';console.error(e)}},700)};
+let cloudStatus='локально';
+const save=()=>{try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}cloudSave()};
+async function cloudBoot(){const tg=window.Telegram?.WebApp;cloudInitData=tg?.initData||'';if(!CLOUD.url||!CLOUD.publishableKey||!cloudInitData){cloudLoading=false;return}cloudLoading=true;try{tg.ready();const data=await cloudRequest('load');cloudPlayer=data.player;if(data.exists&&data.state){S={...def(),...data.state};try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}else{await cloudRequest('save',S)}cloudReady=true;cloudStatus='облако';}catch(e){cloudStatus='локально';console.error('Cloud sync disabled:',e)}finally{cloudLoading=false;draw()}}
 let tab='home',ui={},$=document.getElementById('app');
 const lvl=()=>Math.floor(S.xp/50)+1,owned=()=>TEAS.filter(t=>S.cards[t.id]);
 const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>[...a].sort(()=>Math.random()-.5);
@@ -382,7 +388,7 @@ claimf:()=>{const k=Math.floor(S.fr/5)-S.frd;if(k<1)return;S.frd+=k;S.free+=k;to
 bbuy:()=>{if(S.bp<1)return;S.bp--;ui.pack={cards:[roll(1),roll(1),roll(1)],n:0};S.opened++},
 buyp:d=>{const[c,f,s]=SHOP[+d.i];S.coins+=c;S.free+=f;S.don+=s;const g=Math.floor(S.don/50)-S.dg;if(g>0){S.dg+=g;S.bp+=g}toast('Тест: +'+c+' 🍃'+(g>0?' и улучшенный набор!':''))},
 reset:()=>{if(ui.rs){S=def();ui={};toast('Прогресс сброшен')}else{ui.rs=1;toast('Нажми ещё раз для подтверждения')}}};
-document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;A[el.dataset.act]?.(el.dataset);save();draw()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||cloudLoading)return;A[el.dataset.act]?.(el.dataset);save();draw()});
 document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.setProperty('--ry',x*14+'deg');c.style.setProperty('--rx',-y*14+'deg')});
 document.addEventListener('pointerleave',()=>{},true);
 function draw(){const sc=$.querySelector('main')?.scrollTop||0;const V={home,collection:coll,packs,quests,profile:prof,teahouse};
@@ -395,5 +401,5 @@ const N=[
 ];
 $.innerHTML=`<header class="town-top"><div class="town-player"><div class="town-avatar">茶</div><div class="town-player-copy"><b>Чайный мастер</b><span>Ур. ${lvl()}</span><div class="town-xp"><i style="width:${S.xp%50*2}%"></i></div></div></div><div class="town-wallet"><span>🍃 ${S.coins}</span><span>🎁 ${S.free}</span></div></header><main>${V[tab]()}</main><nav>${N.map(n=>`<button class="${tab===n[0]?'on':''}" data-act="tab" data-id="${n[0]}"><i>${n[1]}</i>${n[2]}</button>`).join('')}</nav>${ui.d?detail(TEAS.find(t=>t.id===ui.d)):''}`;
 $.querySelector('main').scrollTop=sc;tick()}
-setInterval(tick,1000);draw();
+setInterval(tick,1000);draw();cloudBoot();
 </script></body></html>
