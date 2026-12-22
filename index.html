@@ -259,6 +259,21 @@ const tracks=[
 ['service','Обслуживание','Быстрее обслуживает гостей и увеличивает вместимость','灯',H.service,[120,220,400,680]]
 ];
 const pct=Math.min(100,elapsed/(8*HR)*100);
+const decor=[
+H.interior>=2?'<path d="M150 190Q320 130 500 190" fill="none" stroke="#e8c77d" stroke-width="3"/>':'',
+H.interior>=3?'<path d="M160 184v-22q18-20 36 0v22M444 184v-22q18-20 36 0v22" fill="#d9b36b" stroke="#f4d995" stroke-width="3"/>':'',
+H.interior>=4?'<path d="M130 218h380" stroke="#e7c77f" stroke-width="3" stroke-dasharray="5 7"/><g fill="#e7c77f"><circle cx="170" cy="219" r="4"/><circle cx="470" cy="219" r="4"/></g>':'',
+H.interior>=5?'<path d="M260 184q60-50 120 0" fill="none" stroke="#f4d995" stroke-width="5"/><text x="320" y="156" text-anchor="middle" fill="#ffe5a4" font-size="18">福</text>':'',
+H.equipment>=2?'<g fill="#c8a05c" stroke="#f3d28a" stroke-width="2"><ellipse cx="260" cy="248" rx="22" ry="7"/><path d="M242 246v-15q18-18 36 0v15Z"/><ellipse cx="260" cy="230" rx="18" ry="5"/></g>':'',
+H.equipment>=3?'<g stroke="#e7c77f" stroke-width="3" fill="none"><path d="M376 238q-20-18 0-34t0-28"/><path d="M390 238q-15-14 0-28t0-25"/></g>':'',
+H.equipment>=4?'<g fill="#9e542d" stroke="#e7c77f" stroke-width="3"><path d="M210 252v-18q20-18 40 0v18Z"/><path d="M390 252v-18q20-18 40 0v18Z"/></g>':'',
+H.equipment>=5?'<path d="M245 257h150" stroke="#f0d48f" stroke-width="5"/><g fill="#e8c77f"><circle cx="260" cy="260" r="4"/><circle cx="380" cy="260" r="4"/></g>':'',
+H.service>=2?'<g><path d="M175 130v-16" stroke="#f1d38c" stroke-width="2"/><circle cx="175" cy="108" r="9" fill="#d74e32" stroke="#f1d38c" stroke-width="2"/><path d="M465 130v-16" stroke="#f1d38c" stroke-width="2"/><circle cx="465" cy="108" r="9" fill="#d74e32" stroke="#f1d38c" stroke-width="2"/></g>':'',
+H.service>=3?'<path d="M110 245q-28-24-50 0M530 245q28-24 50 0" fill="none" stroke="#e6c27b" stroke-width="5"/>':'',
+H.service>=4?'<g fill="#e9c77f"><path d="M132 190l8-18 8 18z"/><path d="M492 190l8-18 8 18z"/></g>':'',
+H.service>=5?'<g fill="#e6c77b" stroke="#fff0b5" stroke-width="2"><path d="M125 190q-15-25 0-42 15 17 0 42"/><path d="M515 190q-15-25 0-42 15 17 0 42"/></g>':''
+].join('');
+
 return `<section class="th-heading"><div class="th-kicker">CHAYNIY TOWN · 茶馆</div><h1>Чайная</h1><div class="th-subtitle">Готовое здание · развитие и доход</div></section>
 <div class="th-scene">
 <svg viewBox="0 0 640 300" role="img" aria-label="Традиционная китайская чайная среди гор Уишань">
@@ -279,15 +294,16 @@ return `<section class="th-heading"><div class="th-kicker">CHAYNIY TOWN · 茶�
 <rect x="295" y="185" width="50" height="67" fill="#8f3425" stroke="#e5bd72" stroke-width="3"/><text x="320" y="229" text-anchor="middle" font-size="32" fill="#f3d9a1">茶</text>
 <g><path d="M226 169v-23" stroke="#e8c67b" stroke-width="2"/><rect x="211" y="145" width="30" height="36" rx="9" fill="#c94d2d" stroke="#f4cf7d" stroke-width="3"/><path d="M226 181v9" stroke="#e8c67b" stroke-width="2"/><path d="M226 154v18" stroke="#f6d69a" stroke-width="2"/></g>
 <g><path d="M421 169v-23" stroke="#e8c67b" stroke-width="2"/><rect x="406" y="145" width="30" height="36" rx="9" fill="#c94d2d" stroke="#f4cf7d" stroke-width="3"/><path d="M421 181v9" stroke="#e8c67b" stroke-width="2"/></g>
+${decor}
 <path d="M0 282q55-55 110 0t110 0 110 0 110 0 110 0 90 0" fill="none" stroke="#a9b875" stroke-width="7"/>
 <g fill="#c8d38b"><ellipse cx="46" cy="254" rx="27" ry="9" transform="rotate(-25 46 254)"/><ellipse cx="73" cy="273" rx="24" ry="8" transform="rotate(22 73 273)"/><ellipse cx="566" cy="260" rx="29" ry="9" transform="rotate(24 566 260)"/><ellipse cx="600" cy="279" rx="25" ry="8" transform="rotate(-22 600 279)"/></g>
 </svg>
-<div class="th-scene-label"><b>Чайный дом мастера</b><span>Уишань · Фуцзянь</span></div></div>
+<div class="th-scene-label"><b>Чайный дом мастера · уровень ${level}/13</b><span>Уишань · Фуцзянь · ${H.interior>=4?"Парадный зал":H.interior>=2?"Обновлённый интерьер":"Традиционный зал"}</span></div></div>
 <div class="th-metrics">
 <div><span>Уровень чайной</span><b>${level}/13</b></div><div><span>Вместимость</span><b>${capacity} мест</b></div><div><span>Доход в час</span><b>🍃 ${hourly}</b></div>
 </div>
 <section class="th-income"><div class="th-income-art">🫖</div><div class="th-income-main"><div class="th-section-title">Пассивный доход</div><div class="th-amount">+${ready} <small>🍃</small></div><div class="th-progress"><i style="width:${pct}%"></i></div><p>${full?'Хранилище заполнено · забери накопленное':Math.floor(elapsed/HR)+' из 8 часов · '+Math.ceil((HR-(elapsed%HR))/60000)+' мин до следующего начисления'}</p></div><button class="th-collect" data-act="houseCollect" ${ready<1?'disabled':''}>Забрать доход</button></section>
-<div class="th-upgrade-heading"><h2>Развитие чайной</h2><p>Три направления улучшений. Само здание остаётся неизменным.</p></div>
+<div class="th-upgrade-heading"><h2>Развитие чайной</h2><p>Каждое улучшение меняет облик чайной: появляются новые детали, свет и оборудование.</p></div>
 ${tracks.map(([key,name,desc,emoji,l,costs])=>{const cost=costs[l-1];return `<article class="th-upgrade"><div class="th-upgrade-icon th-${key}">${emoji}</div><div class="th-upgrade-copy"><div class="th-upgrade-name">${name}<span>Ур. ${l}/5</span></div><p>${desc}</p><div class="th-levels">${[1,2,3,4,5].map(n=>`<i class="${n<=l?'filled':''}"></i>`).join('')}</div><small>${l===5?'Максимальный уровень':'Следующий уровень · '+cost+' 🍃'}</small></div><button class="th-upgrade-btn" data-act="houseUpgrade" data-track="${key}" ${!cost||S.coins<cost?'disabled':''}>${l===5?'МАКС':'Улучшить'}${cost?'<b>'+cost+' 🍃</b>':''}</button></article>`}).join('')}`;
 }
 function coll(){return`<h2>Альбом коллекционера</h2><p class="s" style="margin-bottom:10px">Нажми на карту, чтобы изучить чай и историю духа.</p><div class="grid">${TEAS.map(t=>card(t,{lock:1})).join('')}</div>`}
