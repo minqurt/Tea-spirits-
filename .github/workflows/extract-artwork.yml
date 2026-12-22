@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "TEA_SPIRITS_generated_assets.zip"
+      - "TEA_SPIRITS_full_cards.zip"
       - ".github/workflows/extract-artwork.yml"
 
 permissions:
@@ -64,6 +65,25 @@ jobs:
           PY
 
           rm -f "$archive"
+          full_archive="TEA_SPIRITS_full_cards.zip"
+          if [ -f "$full_archive" ]; then
+            mkdir -p /tmp/tea-spirits-full-cards
+            unzip -q "$full_archive" -d /tmp/tea-spirits-full-cards
+            required_full=(
+              "assets/cards/bai_mu_dan_card.webp"
+              "assets/cards/shu_puer_card.webp"
+              "assets/cards/rou_gui_card.webp"
+              "assets/cards/longjing_card.webp"
+              "assets/cards/gaba_card.webp"
+            )
+            for file in "${required_full[@]}"; do
+              test -s "/tmp/tea-spirits-full-cards/$file"
+            done
+            mkdir -p assets/cards
+            cp /tmp/tea-spirits-full-cards/assets/cards/*.webp assets/cards/
+            rm -f "$full_archive"
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A assets index.html "$archive"
