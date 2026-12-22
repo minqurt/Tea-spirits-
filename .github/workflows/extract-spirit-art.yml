@@ -1,0 +1,39 @@
+name: Extract generated spirit art
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract image assets
+        run: |
+          python - <<'PY'
+          import zipfile
+          from pathlib import Path
+          z = zipfile.ZipFile("tea_spirits_generated_assets.zip")
+          z.extractall("/tmp/tea-assets")
+          src = Path("/tmp/tea-assets/tea_spirits_assets")
+          for folder in ("cards", "spirits"):
+              dest = Path("assets") / folder
+              dest.mkdir(parents=True, exist_ok=True)
+              for f in (src / folder).glob("*"):
+                  if f.is_file():
+                      (dest / f.name).write_bytes(f.read_bytes())
+          (Path("assets") / "README.md").write_text((src / "README.md").read_text())
+          PY
+      - name: Commit extracted assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/
+          if git diff --cached --quiet; then
+            echo "No extracted asset changes."
+          else
+            git commit -m "Add generated Tea Spirits artwork"
+            git push
+          fi
