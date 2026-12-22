@@ -1,22 +1,14 @@
-# TEA SPIRITS — generated art assets
+# TEA SPIRITS — individual collector cards
 
-## Complete cards
-- `cards/da_hong_pao_card.webp` — Да Хун Пао
-- `cards/shu_puer_card.webp` — Шу Пуэр
+Seven separate full-card images cropped from the approved seven-card reference sheet.
+Each image preserves the original holographic gold frame, illustration, title, and blank information panels.
+The game can overlay tea-specific brewing data and descriptions in the reserved information areas.
 
-## Individual portraits
-The original 3×3 sheet was split into nine separate image files.
-The filenames are neutral visual identifiers, not final spirit assignments:
-- `portrait_01_white_blossom.webp`
-- `portrait_02_ember_robes.webp`
-- `portrait_03_jade_dragon.webp`
-- `portrait_04_red_autumn.webp`
-- `portrait_05_orchid_tea.webp`
-- `portrait_06_golden_harvest.webp`
-- `portrait_07_pine_smoke.webp`
-- `portrait_08_mountain_mist.webp`
-- `portrait_09_sunrise_gold.webp`
-
-The nine portraits have not been assigned to tea spirits because the contact sheet
-does not label each portrait with a specific tea name. The complete Da Hong Pao
-and Shu Pu'er cards are preserved separately and should not be cropped into portraits.
+Cards:
+- cards/tea_sheng_puer_card.webp — Шэн Пуэр
+- cards/tea_mu_shu_da_hong_pao_card.webp — Му Шу Да Хун Пао
+- cards/tea_tieguanyin_card.webp — Тегуаньинь
+- cards/tea_dian_hong_card.webp — Дянь Хун
+- cards/tea_lapsang_souchong_card.webp — Лапсанг Сушонг
+- cards/tea_huangshan_maofeng_card.webp — Хуаншань Маофэн
+- cards/tea_junshan_yinzhen_card.webp — Цзюнь Шань Инь Чжэнь
